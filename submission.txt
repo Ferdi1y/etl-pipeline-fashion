@@ -1,0 +1,80 @@
+Submission: Proyek Akhir - Membangun ETL Pipeline Sederhana
+Kelas: Belajar Fundamental Pemrosesan Data (Dicoding)
+
+======================================================
+DESKRIPSI PROYEK
+======================================================
+ETL Pipeline sederhana untuk mengambil data produk dari website
+https://fashion-studio.dicoding.dev/, membersihkan data, dan
+menyimpannya ke berbagai repositori data.
+
+======================================================
+STRUKTUR PROYEK
+======================================================
+submission-pemda/
+├── tests/
+│   ├── __init__.py
+│   ├── test_extract.py      (20 unit tests)
+│   ├── test_transform.py    (56 unit tests)
+│   └── test_load.py         (29 unit tests)
+├── utils/
+│   ├── __init__.py
+│   ├── extract.py           (Web scraping - 50 halaman)
+│   ├── transform.py         (Data cleaning & transformation)
+│   └── load.py              (CSV / Google Sheets / PostgreSQL)
+├── main.py                  (Entry point pipeline)
+├── requirements.txt         (Dependencies)
+├── submission.txt           (File ini)
+└── google-sheets-api.json   (Service account credentials - tambahkan sendiri)
+
+======================================================
+CARA MENJALANKAN
+======================================================
+
+1. Install dependencies:
+   pip install -r requirements.txt
+
+2. Jalankan ETL pipeline (CSV saja):
+   python main.py
+
+3. Jalankan unit test + coverage:
+   python -m pytest tests/ --cov=utils --cov-report=term-missing
+
+======================================================
+KRITERIA SUBMISSION
+======================================================
+
+[KRITERIA 1] ETL Pipeline dengan Modular Code
+- extract.py  : Scraping 50 halaman (1000 data) dari fashion-studio.dicoding.dev
+                Mengambil: Title, Price, Rating, Colors, Size, Gender, timestamp
+                Error handling pada fetch_page, parse_products, scrape_all_pages, extract
+- transform.py: Konversi Price USD→IDR (Rp16.000), hapus null/duplikat/invalid,
+                clean semua kolom, enforce tipe data
+                Error handling pada setiap fungsi
+- load.py     : Simpan ke CSV, Google Sheets, PostgreSQL
+                Error handling pada setiap fungsi load
+
+[KRITERIA 2] Repositori Data
+- CSV         : Selalu disimpan (products.csv)
+- Google Sheets: Tersedia (butuh google-sheets-api.json)
+- PostgreSQL  : Tersedia (butuh konfigurasi DB)
+
+[KRITERIA 3] Unit Test
+- 105 unit tests total
+- Coverage: 90% (Advanced: 80-100%)
+- Test disimpan di folder tests/
+
+======================================================
+CATATAN GOOGLE SHEETS
+======================================================
+Untuk mengaktifkan penyimpanan ke Google Sheets:
+1. Buat service account di Google Cloud Console
+2. Download credentials JSON → simpan sebagai google-sheets-api.json
+3. Di main.py, set use_google_sheets=True
+
+======================================================
+CATATAN POSTGRESQL
+======================================================
+Untuk mengaktifkan penyimpanan ke PostgreSQL:
+1. Siapkan database PostgreSQL
+2. Di main.py, set use_postgresql=True dan isi db_config
